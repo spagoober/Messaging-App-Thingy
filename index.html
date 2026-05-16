@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Profile</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #e00b0b, #f21616, #fc5a03);
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .glass-card {
+        background: rgb(255, 81, 0);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgb(205, 102, 5);
+        box-shadow: 0 24px 70px rgb(232, 179, 3);
+      }
+    </style>
+  </head>
+
+  <body class="flex items-center justify-center px-5 py-10">
+    <main class="w-full max-w-3xl">
+      <section class="glass-card rounded-3xl p-8 md:p-10 mb-6">
+        <div class="flex flex-col md:flex-row items-center gap-7">
+          <div
+            class="w-28 h-28 rounded-full bg-amber-100 border border-orange-200 flex items-center justify-center text-4xl font-bold text-red-600 shadow-inner"
+          >
+            KW
+          </div>
+
+          <div class="text-center md:text-left">
+            <p
+              class="text-sm uppercase tracking-[0.25em] text-sky-500 font-semibold mb-2"
+            >
+              Personal Profile
+            </p>
+
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-3">
+              Kingsley Wang
+            </h1>
+
+            <p class="text-slate-600 leading-7 max-w-xl">
+              Hello, welcome to my profile. I don't know what to put here.
+            </p>
+
+            <div
+              class="flex flex-wrap justify-center md:justify-start gap-3 mt-5"
+            >
+              <span
+                class="px-4 py-2 rounded-full bg-orange-50 text-orange-600 text-sm border border-sky-100"
+                >Dinosaur enthusiast</span
+              >
+              <span
+                class="px-4 py-2 rounded-full bg-red-50 text-red-400 text-sm border border-indigo-100"
+                >Aspiring verterinarian</span
+              >
+              <span
+                class="px-4 py-2 rounded-full bg-amber-50 text-amber-400 text-sm border border-blue-100"
+                >Alleged bio regents tryhard</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card rounded-3xl p-8 md:p-10">
+        <div class="mb-6">
+          <p
+            class="text-sm uppercase tracking-[0.25em] text-amber-200 font-semibold mb-2"
+          >
+            Leave a Message
+          </p>
+          <h2 class="text-2xl md:text-3xl font-bold text-orange-200 mb-2">
+            Send something
+          </h2>
+          <p class="text-orange-300">
+            Put in your message, when the send button is clicked, the email page will be opened automatically
+          </p>
+        </div>
+
+        <form id="contactForm" class="space-y-4">
+          <div>
+            <label
+              for="name"
+              class="block text-sm font-semibold text-slate-700 mb-2"
+              >Your Name</label
+            >
+            <input
+              id="name"
+              type="text"
+              placeholder="Enter your name"
+              class="w-full rounded-2xl border border-sky-100 bg-white/80 px-5 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300 transition"
+            />
+          </div>
+
+          <div>
+            <label
+              for="subject"
+              class="block text-sm font-semibold text-slate-700 mb-2"
+              >Subject</label
+            >
+            <input
+              id="subject"
+              type="text"
+              placeholder="What is this about?"
+              class="w-full rounded-2xl border border-sky-100 bg-white/80 px-5 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300 transition"
+            />
+          </div>
+
+          <div>
+            <label
+              for="message"
+              class="block text-sm font-semibold text-slate-700 mb-2"
+              >Message</label
+            >
+            <textarea
+              id="message"
+              rows="6"
+              placeholder="Write your message here..."
+              class="w-full rounded-2xl border border-sky-100 bg-white/80 px-5 py-3 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-300 transition resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full md:w-auto px-8 py-3 rounded-2xl bg-orange-500 hover:bg-orange-700 text-white font-semibold shadow-lg shadow-amber-500 transition transform hover:-translate-y-0.5"
+          >
+            Send Email
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const contactForm = document.getElementById('contactForm');
+
+      contactForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        const email = 'Koraidonthegoat23@gmail.com';
+
+        const finalSubject = subject || 'Message from Messaging thing';
+
+        const body = `Name: ${name || 'Not provided'}\n\nMessage:\n${message || 'No message written.'}`;
+
+        const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailtoLink;
+      });
+    </script>
+  </body>
+</html>
